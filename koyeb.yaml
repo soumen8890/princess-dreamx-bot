@@ -1,0 +1,22 @@
+# Koyeb Web Service configuration for DreamXBotz Princess 3-MongoDB AutoFilter Bot
+name: princess-dreamx-bot
+type: WEB
+instance_type: free
+ports:
+  - port: 8000
+    protocol: http
+health_checks:
+  - http:
+      path: /health
+      port: 8000
+env:
+  - key: PORT
+    value: "8000"
+  - key: MULTIPLE_DB
+    value: "True"
+  - key: ULTRA_FAST_MODE
+    value: "True"
+  - key: DB_SIZE_LIMIT_MB
+    value: "407"
+  - key: SERVER_NAME
+    value: KOYEB
