@@ -8,7 +8,17 @@ Upgraded from [DreamXBotz/Auto_Filter_Bot](https://github.com/DreamXBotz/Auto_Fi
   - `/start`: IST greeting, `<blockquote>` tip, `⚡ TRENDING | 💎 UPGRADE` (`DANGER`), `🔗 REFER & EARN`, `ℹ️ ABOUT | 📢 UPDATES`
   - Search results: numbered clickable deep-link list (`1. 3.52GB ▸ Title...`), speed badge, `<blockquote>` auto-delete warning, `💎 BUY`, `QUALITY | LANGUAGE | SEASON`, `INFO | SEND ALL (PRIMARY) | TIPS`, `PAGE/BACK | 1/N | NEXT (PRIMARY)`
   - `/help`, `ABOUT` (`MY DETAILS` with `3x MONGO-DB`, `KOYEB`, `V2.1.3`), `UPDATES` (`GROUPS & CHANNELS INFO`), `REFER & EARN` (`SHARE` + `CopyTextButton`), `UPGRADE / PLANS` (`<pre>` table + `PAY / UPGRADE` + `TERMS` + `COPY UPI ID`), `/stats` (`REFRESH` + `CLOSE`)
-- **Koyeb Ready** — `Dockerfile` exposing port `8000`, `koyeb.yaml`, and `GET /health` in `plugins/route.py`.
+- **Render & Koyeb Ready** — `render.yaml` Blueprint (auto-detects `RENDER_EXTERNAL_URL` + `PORT=10000`), `Dockerfile`, `koyeb.yaml`, and `GET /health` in `plugins/route.py`.
+
+## Render Deploy (1-Click Blueprint)
+
+1. Go to [dashboard.render.com](https://dashboard.render.com) → **New +** → **Blueprint** → select **`soumen8890/princess-dreamx-bot`** (grant Render access to the private repo if prompted).
+2. Render automatically reads `render.yaml` (`runtime: docker`, `plan: free`, `healthCheckPath: /health`, `PORT=10000`, `MULTIPLE_DB=True`, `ULTRA_FAST_MODE=True`).
+3. Fill in the prompted secrets (`BOT_TOKEN`, `API_ID`, `API_HASH`, `ADMINS`, `LOG_CHANNEL`, `CHANNELS`, `DATABASE_URI`, `DATABASE_URI2`, `DATABASE_URI3`, and your optional channel/UPI links).
+   - You don't need to set `FQDN` manually — `info.py` auto-reads `RENDER_EXTERNAL_URL`!
+4. Click **Apply** and wait for `https://<your-service>.onrender.com/health` to return `{"status": "ok"}`.
+
+> **Tip (Render Free Tier):** Render free web services spin down after 15 minutes of inactivity. Point a free external uptime monitor (e.g. UptimeRobot / cron-job.org) at `https://<your-service>.onrender.com/health` every 5–10 minutes to help keep it responsive, or use a paid Starter instance for guaranteed 24/7 uptime.
 
 ## Koyeb Deployment
 

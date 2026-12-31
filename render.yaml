@@ -1,0 +1,71 @@
+services:
+  - type: web
+    name: princess-dreamx-bot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: MULTIPLE_DB
+        value: "True"
+      - key: DATABASE_NAME
+        value: Cluster0
+      - key: DB_SIZE_LIMIT_MB
+        value: "407"
+      - key: ULTRA_FAST_MODE
+        value: "True"
+      - key: STREAM_MODE
+        value: "False"
+      - key: PREMIUM_STREAM_MODE
+        value: "False"
+      - key: NO_PORT
+        value: "True"
+      - key: HAS_SSL
+        value: "True"
+      - key: SERVER_NAME
+        value: RENDER
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: DELETE_TIME
+        value: "300"
+      - key: SEARCH_CACHE_TTL
+        value: "120"
+      - key: SEARCH_CACHE_SIZE
+        value: "1024"
+      # Secrets — Render prompts you for these securely during Blueprint setup
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: ADMINS
+        sync: false
+      - key: LOG_CHANNEL
+        sync: false
+      - key: CHANNELS
+        sync: false
+      - key: DATABASE_URI
+        sync: false
+      - key: DATABASE_URI2
+        sync: false
+      - key: DATABASE_URI3
+        sync: false
+      - key: OWNER_LNK
+        sync: false
+      - key: UPDATE_CHNL_LNK
+        sync: false
+      - key: MAIN_CHNL_LNK
+        sync: false
+      - key: GRP_LNK
+        sync: false
+      - key: REQST_GRP_LNK
+        sync: false
+      - key: OWNER_UPI_ID
+        sync: false
+      - key: QR_CODE
+        sync: false

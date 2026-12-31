@@ -38,14 +38,19 @@ async def check_expired_premium(client):
         await sleep(60)
 
 async def keep_alive():
-    """Keep bot alive by sending periodic pings."""
-    async with aiohttp.ClientSession() as session:
+    """Keep bot alive by pinging /health when a public URL is configured."""
+    if not URL or "0.0.0.0" in URL or "localhost" in URL or "127.0.0.1" in URL:
+        logger.info("Skipping keep_alive ping (no public FQDN/RENDER_EXTERNAL_URL set).")
+        return
+    health_url = f"{URL.rstrip('/')}/health"
+    timeout = aiohttp.ClientTimeout(total=10)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
         while True:
             await asyncio.sleep(298)
             try:
-                async with session.get(URL) as resp:
+                async with session.get(health_url) as resp:
                     if resp.status != 200:
-                        logger.info(f"⚠️ Ping Error! Status: {resp.status}")
+                        logger.info("Ping returned HTTP %s for %s", resp.status, health_url)
             except Exception as e:
-                logger.info(f"❌ Ping Failed: {e}")           
+                logger.info("Ping failed for %s: %s", health_url, e)
 

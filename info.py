@@ -35,7 +35,7 @@ API_HASH = environ.get('API_HASH', '')
 BOT_TOKEN = environ.get('BOT_TOKEN', '')
 
 # Pyrogram session name
-SESSION = environ.get('SESSION', '')
+SESSION = environ.get('SESSION', 'dreamxbotz_search')
 SESSION_NAME = str(environ.get('SESSION_NAME', 'dreamXBotz'))
 name = str(environ.get('name', 'DREAMXBOTZ'))
 
@@ -81,7 +81,6 @@ REQST_GRP_LNK = environ.get('REQST_GRP_LNK', GRP_LNK)
 OWNER_LNK = environ.get('OWNER_LNK', 'https://t.me/dreamxbotz')
 UPDATE_CHNL_LNK = environ.get('UPDATE_CHNL_LNK', 'https://t.me/dreamxbotz')
 MAIN_CHNL_LNK = environ.get('MAIN_CHNL_LNK', UPDATE_CHNL_LNK)
-SERVER_NAME = environ.get('SERVER_NAME', 'KOYEB')
 
 
 # ==============================================================================
@@ -258,19 +257,25 @@ STAR_PREMIUM_PLANS = {
 STREAM_MODE = is_enabled(environ.get('STREAM_MODE', "False"), False)
 PREMIUM_STREAM_MODE = is_enabled(environ.get('PREMIUM_STREAM_MODE', "False"), False)
 
-# Server Binding & Host Configuration
+# Server Binding & Host Configuration (Koyeb / Render / Heroku auto-detection)
 ON_HEROKU = 'DYNO' in environ
+ON_RENDER = 'RENDER' in environ or bool(environ.get('RENDER_EXTERNAL_URL'))
 APP_NAME = environ.get('APP_NAME', None) if ON_HEROKU else None
-PORT = int(environ.get("PORT", "8000"))
+PORT = int(environ.get("PORT", "10000" if ON_RENDER else "8000"))
 BIND_ADDRESS = getenv('WEB_SERVER_BIND_ADDRESS', '0.0.0.0')
 
-FQDN = (
-    environ.get('FQDN', BIND_ADDRESS)
-    if not ON_HEROKU or environ.get('FQDN')
-    else f"{APP_NAME}.herokuapp.com"
-)
+RENDER_EXTERNAL_URL = environ.get('RENDER_EXTERNAL_URL', '').strip()
+if environ.get('FQDN'):
+    FQDN = environ.get('FQDN')
+elif RENDER_EXTERNAL_URL:
+    FQDN = RENDER_EXTERNAL_URL
+elif ON_HEROKU and APP_NAME:
+    FQDN = f"{APP_NAME}.herokuapp.com"
+else:
+    FQDN = BIND_ADDRESS
+
 FQDN = re.sub(r'^https?://', '', str(FQDN)).rstrip('/')
-NO_PORT = is_enabled(environ.get('NO_PORT'), False)
+NO_PORT = is_enabled(environ.get('NO_PORT', 'True' if ON_RENDER else 'False'), ON_RENDER)
 HAS_SSL = is_enabled(getenv('HAS_SSL'), True)
 
 # Public URL construction
@@ -278,6 +283,8 @@ if HAS_SSL:
     URL = f"https://{FQDN}/"
 else:
     URL = f"http://{FQDN}/" if NO_PORT else f"http://{FQDN}:{PORT}/"
+
+SERVER_NAME = environ.get('SERVER_NAME', 'RENDER' if ON_RENDER else 'KOYEB')
 
 # Operational Performance Parameters
 WORKERS = int(environ.get('WORKERS', '4'))
